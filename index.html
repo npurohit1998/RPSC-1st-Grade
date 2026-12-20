@@ -1,28 +1,70 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RPSC पेपर-1</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b2a41"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RPSC पेपर-1</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D1B3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{--bg:#f5f4f0;--cd:#fff;--tx:#1b2a41;--mu:#6b7280;--ac:#1b2a41;--ak:#e0a100;--ok:#1e8a4c;--bd:#c8352b;--ln:#dcd8cd}
-@media(prefers-color-scheme:dark){:root{--bg:#121820;--cd:#1c2530;--tx:#e8e6df;--mu:#98a2b3;--ac:#e0a100;--ak:#e0a100;--ok:#4cc380;--bd:#ff6b5e;--ln:#2d3947}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,"Noto Sans Devanagari",sans-serif;padding:0 0 70px}
-header{background:#1b2a41;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-header b{font-size:17px}main{padding:12px;max-width:760px;margin:auto}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:2px solid var(--ak)}nav a{flex:1;text-align:center;padding:12px 0;font-size:13px;color:var(--mu)}nav a.on{color:var(--tx);font-weight:700;box-shadow:inset 0 -3px var(--ak)}
-button,select,input,textarea{font:inherit;color:inherit;background:var(--cd);border:1px solid var(--ln);border-radius:6px;padding:8px 12px;margin:3px 2px}
-button{cursor:pointer}button.pri{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}textarea{width:100%;min-height:150px}input,select{max-width:100%}
+:root{--sf:#FF6B00;--gd:#FFB300;--ro:#3355aa;--tx:#1a0a3e;--mu:#5a5a7a;--ln:#e0e4ef;--ak:#FF6B00;--ok:#1e8a4c;--bd:#c62828;--r:14px;--sh:0 6px 24px rgba(13,27,62,.18)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#0D1B3E,#1a2a5e 50%,#2a1060) fixed;color:#fff;font:16px/1.55 "Noto Sans Devanagari",system-ui,sans-serif;padding:0 0 28px}
+.top{position:sticky;top:0;z-index:200;background:linear-gradient(90deg,#0D1B3E,#1a2a5e);border-bottom:3px solid var(--sf);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+header{max-width:760px;margin:auto;padding:10px 14px 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:10px}
+.lg{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--sf),var(--gd));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.t1{font-size:1rem;font-weight:700;letter-spacing:.3px;line-height:1.3}.t2{font-size:.7rem;color:var(--gd);font-weight:500}
+#st{font-size:.78rem;color:var(--gd);display:flex;align-items:center;gap:6px;white-space:nowrap}
+header button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:4px 10px;margin:0;font-size:.8rem}
+header button:hover{background:rgba(255,255,255,.22)}
+nav{max-width:760px;margin:auto;display:flex;gap:4px;padding:6px 10px 8px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav:empty{display:none}
+nav a{flex:1 0 auto;min-width:78px;text-align:center;padding:8px 12px;border-radius:10px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap;cursor:pointer;transition:.2s}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+nav a.on{background:linear-gradient(135deg,var(--sf),#E55000);color:#fff;box-shadow:0 4px 14px rgba(255,107,0,.4)}
+main{padding:14px 12px;max-width:760px;margin:auto}
+button,select,input,textarea{font:inherit;color:var(--tx);background:#fff;border:1.5px solid #d8ddf0;border-radius:9px;padding:8px 12px;margin:3px 2px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--sf)}
+button{cursor:pointer;background:#e8ecf8;color:#1a2a5e;border:0;font-weight:600;transition:.2s}button:hover{background:#d4dbf0}
+button.pri{background:linear-gradient(135deg,var(--sf),#E55000);color:#fff;font-weight:700;box-shadow:0 4px 13px rgba(255,107,0,.3)}button.pri:hover{background:linear-gradient(135deg,#ff7a1a,#ee5a00);transform:translateY(-2px)}
+button:focus-visible,nav a:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+textarea{width:100%;min-height:150px}input,select{max-width:100%}
 .bar{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0}
-details{background:var(--cd);border:1px solid var(--ln);border-radius:8px;margin:8px 0;padding:8px 10px}summary{cursor:pointer}small,.mu{color:var(--mu)}
-.th{font-weight:600;margin:10px 0 2px;border-bottom:1px solid var(--ln)}.mh{display:flex;justify-content:space-between;gap:8px;padding:7px 0;cursor:pointer}.md{padding:4px 8px 10px;font-size:14px}
-.pill{font-size:12px;padding:1px 8px;border-radius:10px;white-space:nowrap;color:#fff;height:fit-content}.hi{background:var(--bd)}.md2,.md-{background:#b9770e}.lo{background:var(--ok)}.mdm{background:#b9770e}
-.chips{display:flex;flex-wrap:wrap;gap:4px}.chips span{border:1px solid var(--ln);border-radius:4px;padding:0 6px;font-size:12px}
-.card{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:12px;margin:8px 0}.op{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px}
-.op.sel{border-color:var(--ak);box-shadow:inset 3px 0 var(--ak)}.op.ok{border-color:var(--ok);background:rgba(30,138,76,.18)}.op.bad{border-color:var(--bd);background:rgba(200,53,43,.18)}.ex{margin-top:8px;padding:8px;border-left:3px solid var(--ak)}
-.sc{height:14px;border-radius:7px;background:var(--ln);position:relative;overflow:hidden;margin:3px 0 8px;background-image:linear-gradient(90deg,transparent 39.6%,#c8352b 40%,transparent 40.4%,transparent 79.6%,#1e8a4c 80%,transparent 80.4%)}.sc i{display:block;height:100%;background:var(--ak);opacity:.8}
-.err{color:var(--bd);font-size:13px}table{border-collapse:collapse}td{padding:2px 8px;border:1px solid var(--ln)}
-</style></head><body><header><b>RPSC पेपर-1</b><span id="st"></span></header><main id="v"></main><nav id="nv"></nav>
+.mu,small{color:var(--mu)}.bar .mu,.bar small,main>.mu{color:rgba(255,255,255,.72)}
+main>h4{color:#fff;margin:16px 0 6px}
+.card{background:#fff;color:var(--tx);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin:10px 0}
+.card h3,.card h4{color:#0D1B3E;border-left:4px solid var(--sf);padding-left:9px;margin:0 0 12px;font-size:1rem}
+.card p{margin:8px 0}
+details{background:#fff;color:var(--tx);border-radius:13px;border-left:4px solid var(--sf);box-shadow:var(--sh);margin:10px 0;padding:10px 12px}
+summary{cursor:pointer;font-size:.95rem}summary b{color:#0D1B3E}
+.th{font-weight:700;color:#1a2a5e;margin:14px 0 4px;padding:2px 0 2px 8px;border-left:3px solid var(--ro);font-size:.9rem}
+.th button,summary button{padding:3px 9px;font-size:.75rem;margin:0 2px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;margin:4px 0;border-radius:9px;background:#f4f6ff;cursor:pointer;font-size:.88rem;transition:.2s}.mh:hover{background:#e6edff}
+.md{padding:6px 10px 12px;font-size:.84rem}.md p{margin:6px 0}
+.pill{font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap;height:fit-content}
+.hi{background:#ffe0b2;color:#e65100}.mdm{background:#fff3cd;color:#8a5a00}.lo{background:#e8f5e9;color:#2e7d32}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips span{background:rgba(255,107,0,.12);color:#c24f00;border-radius:5px;padding:1px 7px;font-size:.74rem}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:4px 0 14px}
+.dcard{background:linear-gradient(135deg,#1a2a5e,#2a3f7e);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:13px 8px;text-align:center;cursor:pointer;transition:.2s}
+.dcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.dcard .ic{font-size:1.5rem;line-height:1.3}.dcard .nm{font-size:1.5rem;font-weight:700;color:var(--gd);font-family:Rajdhani,"Noto Sans Devanagari",sans-serif;line-height:1.2}.dcard .lb{font-size:.74rem;color:rgba(255,255,255,.75)}
+@media(min-width:600px){.dgrid{grid-template-columns:repeat(4,1fr)}}
+.pstrip{height:7px;background:rgba(255,255,255,.15);border-radius:4px;margin:2px 0 12px;overflow:hidden}.pstrip i{display:block;height:100%;background:linear-gradient(90deg,var(--sf),var(--gd));transition:width .4s}
+.timer{background:#0D1B3E;color:#fff;padding:4px 12px;border-radius:7px;font-family:Rajdhani,monospace;font-size:.95rem;letter-spacing:1px;border:1px solid rgba(255,179,0,.35)}
+.card.qc{border-top:4px solid var(--sf);padding:18px}.qt{font-size:1rem;font-weight:600;line-height:1.7;margin:0 0 14px}
+button.op{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:7px 0;padding:11px 13px;background:#fff;border:2px solid var(--ln);font-weight:500;font-size:.92rem}
+button.op:hover{border-color:var(--ro);background:#f0f4ff}
+button.op.sel{border-color:var(--ro);background:#e8f0ff}
+button.op.ok{border-color:#00C853;background:#e8f5e9;color:#1b5e20}
+button.op.bad{border-color:#FF1744;background:#fce4ec;color:#880e4f}
+.ol{width:26px;height:26px;border-radius:50%;flex-shrink:0;background:#e8ecf8;color:#1a2a5e;display:flex;align-items:center;justify-content:center;font-size:.78rem}
+button.op.sel .ol{background:var(--ro);color:#fff}button.op.ok .ol{background:#00C853;color:#fff}button.op.bad .ol{background:#FF1744;color:#fff}
+.ex{margin-top:10px;padding:10px 12px;background:linear-gradient(135deg,#f0f8ff,#e4f0ff);border-left:4px solid var(--ro);border-radius:0 9px 9px 0;font-size:.86rem;line-height:1.7}
+.sc{height:14px;border-radius:7px;background-color:var(--ln);position:relative;overflow:hidden;margin:3px 0 8px;background-image:linear-gradient(90deg,transparent 39.6%,#c8352b 40%,transparent 40.4%,transparent 79.6%,#1e8a4c 80%,transparent 80.4%)}.sc i{display:block;height:100%;background:linear-gradient(90deg,var(--sf),var(--gd));opacity:.85}
+.ssum{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.ssum div{padding:10px 4px;border-radius:9px;text-align:center;font-size:.76rem;color:var(--mu)}.ssum b{display:block;font-size:1.4rem;font-weight:800}
+.ssi-c{background:#e8f5e9}.ssi-c b{color:#2e7d32}.ssi-w{background:#fce4ec}.ssi-w b{color:#c62828}.ssi-s{background:#f3e5f5}.ssi-s b{color:#6a1b9a}
+.err{color:#c62828;font-size:.85rem}table{border-collapse:collapse}td{padding:2px 8px;border:1px solid var(--ln)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class=top><header><div class=logo><div class=lg>🎓</div><div><div class=t1>RPSC पेपर-1</div><div class=t2>स्कूल लेक्चरर भर्ती परीक्षा</div></div></div><span id="st"></span></header><nav id="nv"></nav></div><main id="v"></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),LS=localStorage,x=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let sb,S={subj:[],top:[],mic:[],mcq:[],att:[],mk:[]},tab='syl',ed=false,R=null,op={},P=null,off=false,TM;
-const TB={syl:'सिलेबस',prac:'अभ्यास',mock:'मॉक',wrong:'ग़लतियाँ',rep:'रिपोर्ट',imp:'आयात'},L4='ABCD';
+const TB={syl:'📚 सिलेबस',prac:'✏️ अभ्यास',mock:'📝 मॉक',wrong:'❌ ग़लतियाँ',rep:'📈 रिपोर्ट',imp:'⬆️ आयात'},L4='ABCD';
 const avg=m=>{const v=Object.values(m.weights||{});return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
 const tag=a=>a>=.8?['उच्च','hi']:a>=.35?['मध्यम','mdm']:['कम','lo'];
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -36,7 +78,8 @@ async function load(){off=false;try{for(const[k,t]of[['subj','subjects'],['top',
 function draw(){$('#st').innerHTML=(off?'📴 ऑफ़लाइन ':'')+`<button onclick="sb.auth.signOut().then(()=>location.reload())" style="padding:2px 8px">बाहर</button>`;$('#nv').innerHTML=Object.entries(TB).map(([k,v])=>`<a class="${tab==k?'on':''}" onclick="tab='${k}';R=null;draw()">${v}</a>`).join('');$('#v').innerHTML=(R&&tab!='x'?vRun():{syl:vSyl,prac:vPrac,mock:vMock,wrong:vWrong,rep:vRep,imp:vImp}[tab]())}
 /* सिलेबस + संपादन */
 function ctl(t,id,n,al,af){return b(`ren('${t}',${id},'name',this.dataset.v)`,'✎',n)+b(`del('${t}',${id})`,'🗑')+b(af,al)}
-function vSyl(){return`<div class=bar><span class=mu>टैग: उच्च/मध्यम/कम = औसत प्रश्न/पेपर</span>${b('ed=!ed;draw()',ed?'✔ संपादन बंद':'✎ संपादन')}${ed?b('addS()','+ विषय'):''}</div>`+S.subj.map(s=>{const ts=S.top.filter(t=>t.subject_id==s.id),sum=S.mic.filter(m=>ts.some(t=>t.id==m.topic_id)).reduce((a,m)=>a+avg(m),0);return`<details ${op['s'+s.id]?'open':''} ontoggle="op['s${s.id}']=this.open"><summary><b>${x(s.name)}</b> <small>औसत ${sum.toFixed(1)} प्र.</small>${ed?ctl('subjects',s.id,s.name,'+ टॉपिक',`addT(${s.id})`):''}</summary>`+ts.map(t=>`<div class=th>${x(t.name)}${ed?ctl('topics',t.id,t.name,'+ माइक्रो',`addM(${t.id})`):''}</div>`+S.mic.filter(m=>m.topic_id==t.id).map(mrow).join('')).join('')+'</details>'}).join('')}
+function vDash(){const a=S.att.filter(z=>z.chosen<4),c=a.filter(z=>z.correct).length,k=(i,n,l,t)=>`<div class=dcard onclick="tab='${t}';R=null;draw()"><div class=ic>${i}</div><div class=nm>${n}</div><div class=lb>${l}</div></div>`;return`<div class=dgrid>${k('📝',S.mcq.length,'कुल MCQ','prac')+k('✅',a.length,'हल किए','rep')+k('🎯',a.length?Math.round(c/a.length*100)+'%':'—','सटीकता','rep')+k('🏆',S.mk.length,'मॉक दिए','mock')}</div>`}
+function vSyl(){return vDash()+`<div class=bar><span class=mu>टैग: उच्च/मध्यम/कम = औसत प्रश्न/पेपर</span>${b('ed=!ed;draw()',ed?'✔ संपादन बंद':'✎ संपादन')}${ed?b('addS()','+ विषय'):''}</div>`+S.subj.map(s=>{const ts=S.top.filter(t=>t.subject_id==s.id),sum=S.mic.filter(m=>ts.some(t=>t.id==m.topic_id)).reduce((a,m)=>a+avg(m),0);return`<details ${op['s'+s.id]?'open':''} ontoggle="op['s${s.id}']=this.open"><summary><b>${x(s.name)}</b> <small>औसत ${sum.toFixed(1)} प्र.</small>${ed?ctl('subjects',s.id,s.name,'+ टॉपिक',`addT(${s.id})`):''}</summary>`+ts.map(t=>`<div class=th>${x(t.name)}${ed?ctl('topics',t.id,t.name,'+ माइक्रो',`addM(${t.id})`):''}</div>`+S.mic.filter(m=>m.topic_id==t.id).map(mrow).join('')).join('')+'</details>'}).join('')}
 function mrow(m){const a=avg(m),[l,c]=tag(a),o=op['m'+m.id],n=S.mcq.filter(q=>q.micro_id==m.id).length;return`<div><div class=mh onclick="op['m${m.id}']=!op['m${m.id}'];draw()"><span>${x(m.name)}</span><span class="pill ${c}">${l} · ${a.toFixed(1)}</span></div>`+(o?`<div class=md><div class=chips>${Object.entries(m.weights||{}).map(([k,v])=>`<span>${x(k)}: <b>${v}</b></span>`).join('')}</div><p>📘 सिलेबस सोर्स: ${x(m.syllabus_src)}</p><p>📚 पुस्तक/लिंक: ${x(m.book_src||'—')}</p><p>उपलब्ध MCQ: ${n}</p>`+(ed?b(`ren('micros',${m.id},'name',this.dataset.v)`,'✎ नाम',m.name)+b(`ren('micros',${m.id},'book_src',this.dataset.v)`,'✎ पुस्तक',m.book_src||'')+b(`ren('micros',${m.id},'syllabus_src',this.dataset.v)`,'✎ सिलेबस सोर्स',m.syllabus_src||'')+b(`del('micros',${m.id})`,'🗑 हटाएँ'):b(`go('quiz',pool('M${m.id}','all'),20)`,'▶ अभ्यास'))+'</div>':'')+'</div>'}
 async function ren(t,id,f,cur){const v=prompt('नया मान:',cur||'');if(v===null)return;const{error}=await sb.from(t).update({[f]:v}).eq('id',id);error?msg(error.message):load()}
 async function del(t,id){if(!confirm('हटाएँ? इसके अंदर का सब कुछ (टॉपिक/माइक्रो/MCQ) भी हट जाएगा।'))return;const{error}=await sb.from(t).delete().eq('id',id);error?msg(error.message):load()}
@@ -50,12 +93,12 @@ function vPrac(){const ex=[...new Set(S.mcq.filter(q=>q.pyq).map(q=>q.pyq.exam))
 function go(mode,qs,n){qs=shuf(qs).slice(0,n);if(!qs.length)return msg('इस चुनाव में कोई MCQ नहीं है। पहले "आयात" से MCQ जोड़ें।');R={mode,qs,i:0,a:{},secs:{},qt:Date.now(),end:Date.now()+5400000};if(mode=='mock'){clearInterval(TM);TM=setInterval(()=>{const e=$('#tm'),s=Math.max(0,(R&&R.end-Date.now())/1e3|0);if(e)e.textContent='⏱ '+(s/60|0)+':'+String(s%60).padStart(2,'0');if(R&&!R.done&&!s)fin()},1000)}draw()}
 function vMock(){const t=S.mic.reduce((a,m)=>a+avg(m),0);return`<div class=card><h3>मॉक टेस्ट</h3><p>75 प्रश्न · 90 मिनट · सही +2, ग़लत −0.67, पाँचवाँ विकल्प (छोड़ना) 0। प्रश्न पिछले वर्षों के औसत अंकभार के अनुसार चुने जाएँगे।</p><p class=mu>उपलब्ध MCQ: ${S.mcq.length} (75 से कम हों तो जितने हैं उतने आएँगे)</p><button class=pri onclick="mockGo(${t})">मॉक शुरू करें</button></div>`+vMk()}
 function mockGo(t){let sel=[],rest=[];S.mic.forEach(m=>{const k=Math.round(avg(m)/t*75),p=shuf(S.mcq.filter(q=>q.micro_id==m.id));sel.push(...p.slice(0,k));rest.push(...p.slice(k))});sel=sel.concat(shuf(rest).slice(0,Math.max(0,75-sel.length)));go('mock',sel,75)}
-function vRun(){if(R.done)return vRes();const q=R.qs[R.i],m=R.mode=='mock',a=R.a[R.i],rv=!m&&a!=null;const o=q.options.map((t,k)=>`<button class="op ${rv?(k==q.answer-1?'ok':k==a?'bad':''):(a==k?'sel':'')}" onclick="pick(${k})">${L4[k]}. ${x(t)}</button>`).join('')+(m?`<button class="op ${a==4?'sel':''}" onclick="pick(4)">E. प्रश्न छोड़ना चाहता हूँ</button>`:'');return`<div class=bar><b>${R.i+1}/${R.qs.length}</b>${m?'<b id=tm></b>':''}${b('stop()','✖ बंद')}</div><div class=card><p>${x(q.question)}</p>${q.pyq?`<small>PYQ: ${x(q.pyq.exam)} ${q.pyq.year||''}</small>`:q.src?`<small>सोर्स: ${x(q.src)}</small>`:''}${o}${rv?`<div class=ex>${a==q.answer-1?'✅ सही':'❌ सही उत्तर: '+L4[q.answer-1]}<br>${x(q.explanation||'')}</div>`:''}</div><div class=bar>${b('mv(-1)','◀ पिछला')}${b('mv(1)','अगला ▶')}${m?`<button class=pri onclick="if(confirm('जमा करें?'))fin()">जमा करें</button>`:R.i==R.qs.length-1&&rv?'<button class=pri onclick="fin()">समाप्त</button>':''}</div>`}
+function vRun(){if(R.done)return vRes();const q=R.qs[R.i],m=R.mode=='mock',a=R.a[R.i],rv=!m&&a!=null;const o=q.options.map((t,k)=>`<button class="op ${rv?(k==q.answer-1?'ok':k==a?'bad':''):(a==k?'sel':'')}" onclick="pick(${k})"><b class=ol>${L4[k]}</b><span>${x(t)}</span></button>`).join('')+(m?`<button class="op ${a==4?'sel':''}" onclick="pick(4)"><b class=ol>E</b><span>प्रश्न छोड़ना चाहता हूँ</span></button>`:'');return`<div class=bar><b>प्रश्न ${R.i+1}/${R.qs.length}</b>${m?'<b id=tm class=timer></b>':''}${b('stop()','✖ बंद')}</div><div class=pstrip><i style="width:${(R.i+1)/R.qs.length*100}%"></i></div><div class="card qc"><p class=qt>${x(q.question)}</p>${q.pyq?`<small>PYQ: ${x(q.pyq.exam)} ${q.pyq.year||''}</small>`:q.src?`<small>सोर्स: ${x(q.src)}</small>`:''}${o}${rv?`<div class=ex>${a==q.answer-1?'✅ सही':'❌ सही उत्तर: '+L4[q.answer-1]}<br>${x(q.explanation||'')}</div>`:''}</div><div class=bar>${b('mv(-1)','◀ पिछला')}${b('mv(1)','अगला ▶')}${m?`<button class=pri onclick="if(confirm('जमा करें?'))fin()">जमा करें</button>`:R.i==R.qs.length-1&&rv?'<button class=pri onclick="fin()">समाप्त</button>':''}</div>`}
 function tick(){R.secs[R.i]=(R.secs[R.i]||0)+Math.round((Date.now()-R.qt)/1e3);R.qt=Date.now()}
 function pick(k){if(R.mode!='mock'&&R.a[R.i]!=null)return;tick();R.a[R.i]=k;draw();if(R.mode=='mock'){const e=$('#tm');}}
 function mv(d){tick();R.i=Math.min(R.qs.length-1,Math.max(0,R.i+d));draw()}function stop(){if(confirm('बीच में बंद करें? (अब तक के उत्तर सेव हो जाएँगे)'))fin()}
 async function fin(){tick();clearInterval(TM);const m=R.mode=='mock';let c=0,w=0,sk=0,rows=[];R.qs.forEach((q,i)=>{const a=R.a[i];if(a==null||a==4){sk++;if(a==4)rows.push({mcq_id:q.id,micro_id:q.micro_id,chosen:4,correct:false,secs:R.secs[i]||0,mode:R.mode})}else{const ok=a==q.answer-1;ok?c++:w++;rows.push({mcq_id:q.id,micro_id:q.micro_id,chosen:a,correct:ok,secs:R.secs[i]||0,mode:R.mode})}});R.res={c,w,sk,sc:2*c-2*w/3};R.done=true;draw();if(!off){await sb.from('attempts').insert(rows);if(m)await sb.from('mocks').insert({score:R.res.sc.toFixed(2),correct:c,wrong:w,skipped:sk,total:R.qs.length*2,secs:Math.round((Date.now()-(R.end-5400000))/1e3)});const q=R;await load();R=q;draw()}}
-function vRes(){const r=R.res,t=R.qs.length*2,wr=R.qs.map((q,i)=>[q,R.a[i]]).filter(([q,a])=>a!=null&&a<4&&a!=q.answer-1),sl=R.qs.reduce((a,_,i)=>a+(R.secs[i]||0),0);return`<div class=card><h3>परिणाम: ${r.sc.toFixed(2)} / ${t}</h3><div class=sc><i style="width:${Math.max(0,r.sc)/t*100}%"></i></div><p>✅ सही ${r.c} · ❌ ग़लत ${r.w} · ⏭ छोड़े ${r.sk}<br>ग़लत उत्तरों से कटे: −${(2*r.w/3).toFixed(2)} अंक · औसत समय ${(sl/R.qs.length).toFixed(0)} सेकंड/प्रश्न</p>${R.mode=='mock'?`<p class=mu>लाल रेखा = 60 (कटऑफ़), हरी रेखा = 120 (लक्ष्य)</p>`:''}</div>`+(wr.length?'<h4>ग़लत प्रश्न</h4>':'')+wr.map(([q,a])=>`<div class=card><p>${x(q.question)}</p><p class=err>आपका: ${L4[a]} · सही: ${L4[q.answer-1]}. ${x(q.options[q.answer-1])}</p><small>${x(q.explanation||'')}</small></div>`).join('')+`<button class=pri onclick="R=null;tab='rep';draw()">रिपोर्ट देखें</button>`}
+function vRes(){const r=R.res,t=R.qs.length*2,wr=R.qs.map((q,i)=>[q,R.a[i]]).filter(([q,a])=>a!=null&&a<4&&a!=q.answer-1),sl=R.qs.reduce((a,_,i)=>a+(R.secs[i]||0),0);return`<div class=card><h3>परिणाम: ${r.sc.toFixed(2)} / ${t}</h3><div class=sc><i style="width:${Math.max(0,r.sc)/t*100}%"></i></div><div class=ssum><div class=ssi-c><b>${r.c}</b>✅ सही</div><div class=ssi-w><b>${r.w}</b>❌ ग़लत</div><div class=ssi-s><b>${r.sk}</b>⏭ छोड़े</div></div><p>ग़लत उत्तरों से कटे: −${(2*r.w/3).toFixed(2)} अंक · औसत समय ${(sl/R.qs.length).toFixed(0)} सेकंड/प्रश्न</p>${R.mode=='mock'?`<p class=mu>लाल रेखा = 60 (कटऑफ़), हरी रेखा = 120 (लक्ष्य)</p>`:''}</div>`+(wr.length?'<h4>ग़लत प्रश्न</h4>':'')+wr.map(([q,a])=>`<div class=card><p>${x(q.question)}</p><p class=err>आपका: ${L4[a]} · सही: ${L4[q.answer-1]}. ${x(q.options[q.answer-1])}</p><small>${x(q.explanation||'')}</small></div>`).join('')+`<button class=pri onclick="R=null;tab='rep';draw()">रिपोर्ट देखें</button>`}
 /* ग़लतियाँ + रिपोर्ट */
 function wrongs(){const L={},M=Object.fromEntries(S.mcq.map(q=>[q.id,q]));S.att.forEach(a=>L[a.mcq_id]=a);return Object.values(L).filter(a=>!a.correct&&a.chosen<4).map(a=>M[a.mcq_id]).filter(Boolean)}
 function vWrong(){const w=wrongs();return`<div class=card><h3>ग़लत प्रश्नों की सूची: ${w.length}</h3>${w.length?b("go('quiz',wrongs(),50)",'▶ इन्हें दोबारा हल करें').replace('<button','<button class=pri'):'<p>अभी कोई ग़लत प्रश्न नहीं। अभ्यास शुरू करें।</p>'}</div>`+w.slice(0,40).map(q=>`<div class=card><p>${x(q.question)}</p><p class=err>सही: ${L4[q.answer-1]}. ${x(q.options[q.answer-1])}</p><small>${x(q.explanation||'')}</small></div>`).join('')}
