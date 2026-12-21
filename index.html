@@ -19,7 +19,7 @@ button,select,input,textarea{font:inherit;color:var(--tx);background:#fff;border
 .op{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 12px;border:2px solid #e0e0f0}.op.sel{border-color:var(--sf);background:#fff4ea}.op.ok{border-color:var(--gr);background:#e6fbef}.op.bad{border-color:var(--rd);background:#ffecee}.ex{margin-top:8px;padding:8px;border-left:4px solid var(--gd);background:#fffaf0}
 .sc{height:14px;border-radius:7px;background:#e4e4f2;position:relative;overflow:hidden;margin:3px 0 8px;background-image:linear-gradient(90deg,transparent 39.6%,#FF1744 40%,transparent 40.4%,transparent 79.6%,#00a040 80%,transparent 80.4%)}.sc i{display:block;height:100%;background:var(--sf);opacity:.8}
 .err{color:var(--rd);font-size:13px}table{border-collapse:collapse}td{padding:2px 8px;border:1px solid #ddd}
-</style></head><body><header><div class=lg><i>🎓</i><div><b>RPSC पेपर-1</b><small>1st Grade · Smart Prep</small></div></div><div class=hb id=hb></div></header><nav class=tabs id=nv></nav><main id=v></main>
+</style></head><body><header><div class=lg><i>🎓</i><div><b>RPSC पेपर-1</b><small>1st Grade · Smart Prep</small></div></div><div class=hb id=hb></div></header><nav class=tabs id=nv></nav><main id=v><div class=card>⏳ लोड हो रहा है…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),LS=localStorage,x=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -29,12 +29,12 @@ const avg=m=>{const v=Object.values(m.weights||{});return v.length?v.reduce((a,b
 const tag=a=>a>=.8?['उच्च','hi']:a>=.35?['मध्यम','mdm']:['कम','lo'];
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const msg=t=>alert(t),b=(f,l,v)=>`<button ${v!=null?`data-v="${x(v)}"`:''} onclick="event.preventDefault();event.stopPropagation();${f}">${l}</button>`;
-async function init(){const c=JSON.parse(LS.cfg||'null');if(!c)return setup();sb=supabase.createClient(c.u,c.k);const{data}=await sb.auth.getSession();data.session?load():login()}
+async function init(){const c=JSON.parse(LS.cfg||'null');if(!c)return setup();sb=supabase.createClient(c.u,c.k);const{data}=await sb.auth.getSession();if(!data.session)return login();try{const d=JSON.parse(LS.d||'null');if(d){Object.assign(S,d);draw()}}catch(e){}load()}
 function setup(){$('#v').innerHTML=`<div class=card><h3>पहली बार सेटअप</h3><p>Supabase → Project Settings → API से दोनों चीज़ें चिपकाएँ।</p><input id=u placeholder="Project URL" style="width:100%"><input id=k placeholder="anon public key" style="width:100%"><button class=pri onclick="LS.cfg=JSON.stringify({u:$('#u').value.trim(),k:$('#k').value.trim()});location.reload()">सेव करें</button></div>`;$('#nv').innerHTML=''}
 function login(){$('#v').innerHTML=`<div class=card><h3>लॉगिन</h3><input id=e type=email placeholder="ईमेल" style="width:100%"><input id=p type=password placeholder="पासवर्ड" style="width:100%"><button class=pri onclick="doLogin()">लॉगिन</button> <button onclick="delete LS.cfg;location.reload()">Supabase बदलें</button></div>`;$('#nv').innerHTML=''}
 async function doLogin(){const{error}=await sb.auth.signInWithPassword({email:$('#e').value.trim(),password:$('#p').value});error?msg('लॉगिन नहीं हुआ: '+error.message):load()}
-async function all(t){let o=[],i=0;for(;;){const{data,error}=await sb.from(t).select('*').order('id').range(i,i+999);if(error)throw error;o=o.concat(data);if(data.length<1000)return o;i+=1000}}
-async function load(){off=false;try{for(const[k,t]of[['subj','subjects'],['top','topics'],['mic','micros'],['mcq','mcqs'],['att','attempts'],['mk','mocks']])S[k]=await all(t);try{S.mark=await all('marks')}catch(e){S.mark=[]}try{LS.d=JSON.stringify({subj:S.subj,top:S.top,mic:S.mic,mcq:S.mcq})}catch(e){}}catch(e){const d=JSON.parse(LS.d||'null');if(!d)return msg('डेटा नहीं मिला: '+(e.message||e));Object.assign(S,d);off=true}draw()}
+async function all(t){const f=i=>sb.from(t).select('*',i?{}:{count:'exact'}).order('id').range(i,i+999),r=await f(0);if(r.error)throw r.error;let o=r.data;const n=r.count||o.length;if(n>1000){const p=[];for(let i=1000;i<n;i+=1000)p.push(f(i));for(const q of await Promise.all(p)){if(q.error)throw q.error;o=o.concat(q.data)}}return o}
+async function load(){off=false;try{const T=[['subj','subjects'],['top','topics'],['mic','micros'],['mcq','mcqs'],['att','attempts'],['mk','mocks']],[r,m]=await Promise.all([Promise.all(T.map(t=>all(t[1]))),all('marks').catch(()=>[])]);T.forEach((t,i)=>S[t[0]]=r[i]);S.mark=m;try{LS.d=JSON.stringify(S)}catch(e){}}catch(e){const d=JSON.parse(LS.d||'null');if(!d)return msg('डेटा नहीं मिला: '+(e.message||e));Object.assign(S,d);off=true}draw()}
 function draw(){const n=S.att.filter(a=>a.chosen<4),c=n.filter(a=>a.correct).length;$('#hb').innerHTML=`<div>${S.mcq.length}<small>प्रश्न</small></div><div>${n.length}<small>हल किए</small></div><div>${n.length?Math.round(c/n.length*100)+'%':'—'}<small>सटीकता</small></div>${off?'<div>📴<small>ऑफ़लाइन</small></div>':''}`;$('#nv').innerHTML=Object.entries(TB).map(([k,v])=>`<a class="${tab==k?'on':''}" onclick="tab='${k}';R=null;draw()">${v}</a>`).join('');$('#v').innerHTML=R?vRun():{home:vHome,syl:vSyl,prac:vPrac,mock:vMock,rep:vRep,imp:vImp}[tab]()}
 /* सिलेबस + संपादन */
 function ctl(t,id,n,al,af){return b(`ren('${t}',${id},'name',this.dataset.v)`,'✎',n)+b(`del('${t}',${id})`,'🗑')+b(af,al)}
@@ -90,5 +90,5 @@ function vImp(){return`<div class=card><h3>➕ कई टॉपिक के प
 
 
 async function addW(){const l=$('#wl').value.trim(),mp={};$('#wd').value.trim().split('\n').forEach(r=>{const[a,c]=r.split(/[,\t]/).map(Number);if(a)mp[a]=c||0});if(!l||!Object.keys(mp).length)return msg('लेबल और पंक्तियाँ भरें');await Promise.all(S.mic.map(m=>sb.from('micros').update({weights:{...m.weights,[l]:mp[m.id]||0}}).eq('id',m.id)));msg('जुड़ गया');load()}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');init();
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._r){window._r=1;location.reload()}})}init();
 </script></body></html>
