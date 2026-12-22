@@ -112,4 +112,5 @@ async function addW(){const l=$('#wl').value.trim(),mp={};$('#wd').value.trim().
 if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._r){window._r=1;location.reload()}})}addEventListener('online',()=>{if(sb)load()});onbeforeunload=e=>{if(R&&!R.done&&R.mode=='mock'){e.preventDefault();e.returnValue=''}};
 </script>
 <script src="notes.js"></script>
+<script src="cards.js"></script>
 <script>init();</script></body></html>
