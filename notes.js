@@ -1,13 +1,17 @@
 // नोट्स + प्रगति ट्रैकर
 let NT={},NR=null,NE=false,NF='all';
 const NIV=[1,3,7,21],nb=(f,l)=>`<button onclick="${f}">${l}</button>`;
-async function nLoad(){try{const{data,error}=await sb.from('study').select('*');if(error)throw error;NT=Object.fromEntries(data.map(r=>[r.micro_id,r]));await idbSet('study',NT)}catch(e){try{NT=await idbGet('study')||NT}catch(_){}}}
+const NQ=()=>{try{return JSON.parse(LS.nq||'{}')}catch(e){return{}}};
+async function nFlush(){for(const[id,r]of Object.entries(NQ())){const{error}=await sb.from('study').upsert(r,{onConflict:'user_id,micro_id'});if(error)return error;const q=NQ();if(JSON.stringify(q[id])==JSON.stringify(r)){delete q[id];LS.nq=JSON.stringify(q)}}}
+async function nLoad(){try{await nFlush();const{data,error}=await sb.from('study').select('*');if(error)throw error;NT=Object.fromEntries(data.map(r=>[r.micro_id,r]))}catch(e){try{NT=await idbGet('study')||NT}catch(_){}}for(const[id,v]of Object.entries(NQ()))NT[id]={...NT[id],...v};idbSet('study',NT).catch(()=>{})}
 function nStat(id,st){const s=(st||stats()).find(r=>r.m.id==id)||{s:{n:0},acc:0};const n=s.s.n;return{n,acc:s.acc,i:n>=10&&s.acc>=.8?'✅':n?'✏️':NT[id]?.read_at?'📖':'⬜'}}
 const nDue=r=>r.read_at&&r.revs<NIV.length&&Date.now()-new Date(r.rev_at||r.read_at)>=NIV[r.revs]*864e5;
 const nDate=d=>d?new Date(d).toLocaleDateString('hi-IN'):'—';
 async function nSave(rows){const{error}=await sb.from('study').upsert(rows,{onConflict:'user_id,micro_id'});if(error){msg('सेव नहीं हुआ: '+error.message);return false}await nLoad();return true}
 function nOpen(id){NR=id;NE=false;tab='syl';R=null;draw();scrollTo(0,0)}
-async function nMark(rev){const r=NT[NR]||{},now=new Date().toISOString();if(await nSave(rev?{micro_id:NR,rev_at:now,revs:(r.revs||0)+1}:{micro_id:NR,read_at:r.read_at||now}))draw()}
+async function nMark(rev){const id=NR,r=NT[id]||{},now=new Date().toISOString(),v=rev?{micro_id:id,rev_at:now,revs:(r.revs||0)+1}:{micro_id:id,read_at:r.read_at||now},q=NQ();
+ q[id]={...q[id],...v};LS.nq=JSON.stringify(q);NT[id]={...r,...v};idbSet('study',NT).catch(()=>{});draw();
+ const e=await nFlush();if(e)msg(navigator.onLine?'सेव बाकी: '+e.message:'ऑफ़लाइन: इंटरनेट आने पर अपने-आप सेव होगा')}
 async function nPut(){const t=$('#nt').value,p=t.split(/^#TOPIC\s+(\d+)\s*$/m);let rows=[];
  if(p.length>1){for(let i=1;i<p.length;i+=2){const id=+p[i];if(!S.mic.some(m=>m.id==id))return msg('TOPIC नंबर ग़लत: '+id);rows.push({micro_id:id,note:p[i+1].trim()})}}else rows=[{micro_id:NR,note:t.trim()}];
  if(await nSave(rows)){NE=false;msg(rows.length+' टॉपिक के नोट्स सेव हुए');draw()}}
@@ -28,3 +32,11 @@ vSyl=()=>nSummary()+_vSyl();
 vToday=()=>{const d=S.mic.filter(m=>NT[m.id]&&nDue(NT[m.id]));return _vToday()+(d.length?`<div class=card><h3>📖 पढ़े हुए की रिवीज़न</h3>${d.slice(0,8).map(m=>`<div class=mh onclick="nOpen(${m.id})"><span>${x(m.name.slice(0,60))}</span></div>`).join('')}</div>`:'')};
 draw=()=>{if(tab!='syl')NR=null;const keep=NE&&$('#nt')?.value;_draw();if(NR&&!R){$('#v').innerHTML=nView();if(keep)$('#nt').value=keep}};
 load=async()=>{await nLoad();await _load()};
+// बैकअप / रीस्टोर
+async function xBk(){if(!navigator.onLine)throw Error('इंटरनेट चाहिए');await nFlush();
+ const get=async(f,n)=>{try{return await f()}catch(e){alert(n+' बैकअप में नहीं आए: '+e.message);return[]}};
+ return{study:await get(async()=>{const{data,error}=await sb.from('study').select('*');if(error)throw error;return data},'नोट्स'),cards:await get(()=>all('cards'),'कार्ड')}}
+async function xRs(j){const put=async(t,rows,o)=>{for(let i=0;i<rows.length;i+=200){const{error}=await sb.from(t).upsert(rows.slice(i,i+200),o);if(error)throw Error(t+': '+error.message)}};
+ await nLoad();
+ await put('study',(j.study||[]).map(({user_id,...r})=>{const c=NT[r.micro_id]||{};for(const k in r)if(c[k])r[k]=c[k];return r}),{onConflict:'user_id,micro_id'});
+ await put('cards',(j.cards||[]).map(({id,user_id,...r})=>r),{onConflict:'user_id,q',ignoreDuplicates:true})}
