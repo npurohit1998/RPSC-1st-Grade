@@ -109,5 +109,7 @@ function vImp(){return`<div class=card><h3>➕ कई टॉपिक के प
 
 
 async function addW(){const l=$('#wl').value.trim(),mp={};$('#wd').value.trim().split('\n').forEach(r=>{const[a,c]=r.split(/[,\t]/).map(Number);if(a)mp[a]=c||0});if(!l||!Object.keys(mp).length)return msg('लेबल और पंक्तियाँ भरें');await Promise.all(S.mic.map(m=>sb.from('micros').update({weights:{...m.weights,[l]:mp[m.id]||0}}).eq('id',m.id)));msg('जुड़ गया');load()}
-if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._r){window._r=1;location.reload()}})}addEventListener('online',()=>{if(sb)load()});onbeforeunload=e=>{if(R&&!R.done&&R.mode=='mock'){e.preventDefault();e.returnValue=''}};init();
-</script></body></html>
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._r){window._r=1;location.reload()}})}addEventListener('online',()=>{if(sb)load()});onbeforeunload=e=>{if(R&&!R.done&&R.mode=='mock'){e.preventDefault();e.returnValue=''}};
+</script>
+<script src="notes.js"></script>
+<script>init();</script></body></html>
