@@ -21,7 +21,7 @@ function uMarks(){bmq().length?go('quiz',bmq(),50):msg('अभी कोई ब�
 vHome=()=>{const td=S.att.filter(a=>new Date(a.at).toDateString()==new Date().toDateString()).length,g=+LS.goal||30,d=pDays(),rd=S.mic.filter(m=>NT[m.id]&&nDue(NT[m.id])),pl=pList();
  const row=(f,l,n)=>`<div class=ur onclick="${f}"><span>${l}</span><b>${n||'✓'}</b></div>`;
  return`<div class=hero><b onclick="setEx()">${d==null?'परीक्षा तारीख डालें':d>0?d+' दिन बाकी':'परीक्षा का समय'}</b>आज ${td} / ${g} प्रश्न हल<div class=pf><i style="width:${Math.min(100,td/g*100)}%"></i></div><button class=pri onclick="go('quiz',pool('A','all'),20)">▶ 20 प्रश्न हल करें</button></div>
- <div class=tg>${[["uGo('prac')",'✍️','अभ्यास'],["uGo('mock')",'📝','मॉक'],['uPyq()','📜','PYQ'],['cOpen()','🃏','कार्ड'],["uGo('syl')",'📚','नोट्स'],["uGo('rep')",'❌','ग़लतियाँ'],['uMarks()','★','बुकमार्क'],['PV=true;draw();scrollTo(0,0)','⏱','प्लान']].map(([f,i,l])=>`<button onclick="${f}"><i>${i}</i>${l}</button>`).join('')}</div>
+ <div class=tg>${[["uGo('prac')",'✍️','अभ्यास'],["uGo('mock')",'📝','मॉक'],['uPyq()','📜','PYQ'],['cOpen()','🃏','कार्ड'],["uGo('syl')",'📚','नोट्स'],["uGo('rep')",'📈','प्रगति'],['uMarks()','★','बुकमार्क'],['PV=true;draw();scrollTo(0,0)','⏱','प्लान']].map(([f,i,l])=>`<button onclick="${f}"><i>${i}</i>${l}</button>`).join('')}</div>
  <div class=card><h3>आज की रिवीज़न</h3>${row("go('quiz',due(),30)",'प्रश्न दोहराएँ',due().length)}${row('cOpen()','रिवीज़न कार्ड',cDue().length)}${rd.length?pRows(rd.slice(0,5)):''}</div>
  ${pl.length?`<div class=card><h3>आज के नए टॉपिक</h3>${pRows(pl)}</div>`:''}${bkw()}`};
 const _ur=vRun,_us=vSyl,_un=nav,_ud=draw;
